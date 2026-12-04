@@ -31,6 +31,7 @@ export function Section({
   return (
     <Comp
       id={id}
+      data-nav-theme={tone === "ink" ? "dark" : undefined}
       className={cn("py-section-y", toneStyles[tone], className)}
     >
       {bleed ? children : <Container className={containerClassName}>{children}</Container>}

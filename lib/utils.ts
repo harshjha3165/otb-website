@@ -9,9 +9,11 @@ const twMerge = extendTailwindMerge({
   extend: {
     classGroups: {
       "font-size": [
+        "text-band",
         "text-display-xl",
         "text-display-l",
         "text-display-m",
+        "text-display-s",
         "text-body-l",
         "text-body",
         "text-caption",

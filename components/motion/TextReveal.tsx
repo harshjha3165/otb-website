@@ -54,7 +54,7 @@ export function TextReveal({
 
           return (
             <Fragment key={`${word}-${i}`}>
-              <span className="inline-block overflow-hidden align-top pb-[0.05em]">
+              <span className="-mb-[0.17em] inline-block overflow-hidden align-top pb-[0.22em]">
                 <motion.span
                   className={cn("inline-block", isEmphasis && emphasisClassName)}
                   initial={{ y: "110%", opacity: 0 }}

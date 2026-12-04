@@ -6,3 +6,5 @@ export { Parallax } from "./Parallax";
 export { Magnetic } from "./Magnetic";
 export { Counter } from "./Counter";
 export { SmoothScroll } from "./SmoothScroll";
+export { MarkerDraw } from "./MarkerDraw";
+export { DrawSurface } from "./DrawSurface";

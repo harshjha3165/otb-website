@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { Section } from "@/components/layout";
-import { CTA, ProcessTimeline } from "@/components/sections";
+import { CTA, PhaseGrid } from "@/components/sections";
 import { PageHeader } from "@/components/ui";
 import { approach } from "@/content/approach";
 import { pageMetadata } from "@/lib/metadata";
@@ -25,7 +25,7 @@ export default function ApproachPage() {
         />
       </Section>
 
-      <ProcessTimeline
+      <PhaseGrid
         eyebrow="The Six Phases"
         title="Discover. Strategize. Curate. Activate. Amplify. Evolve."
         phases={approach}

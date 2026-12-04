@@ -27,6 +27,7 @@ next-env.d.ts
 
 # kept on this machine only
 *.pdf
+*.mp4
 /CLAUDE.md
 /_originals/
 /.claude/

@@ -53,6 +53,10 @@ export const footerLinks: NavLink[] = [
 // empty — see components/sections/Testimonials.tsx.
 export const testimonials: Testimonial[] = [];
 
+// Home page introduction, supplied by the client (spelling corrected).
+export const homeIntro =
+  "Out of the Box is an ecosystem for brands. We curate exclusive campaigns and brand experiences.";
+
 // Verbatim from the deck, "About Us" (page 2). Do not paraphrase.
 export const aboutCopy = {
   paragraphs: [

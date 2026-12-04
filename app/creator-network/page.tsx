@@ -36,7 +36,7 @@ export default function CreatorNetworkPage() {
         />
       </Section>
 
-      <Section tone="chalk">
+      <Section>
         <Eyebrow>Curation Philosophy</Eyebrow>
         <TextReveal
           as="h2"

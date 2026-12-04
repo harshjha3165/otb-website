@@ -1,8 +1,9 @@
 export { Hero } from "./Hero";
-export { AboutPreview } from "./AboutPreview";
+export { HeroStatement } from "./HeroStatement";
+export { Collective } from "./Collective";
 export { ServicesOverview } from "./ServicesOverview";
-export { ProcessTimeline } from "./ProcessTimeline";
-export { FeaturedExperiences } from "./FeaturedExperiences";
+export { WordBand } from "./WordBand";
+export { PhaseGrid } from "./PhaseGrid";
 export { BrandGrid } from "./BrandGrid";
 export { Testimonials } from "./Testimonials";
 export { CTA } from "./CTA";

@@ -19,7 +19,7 @@ export function BrandGrid({
   ctaHref,
 }: BrandGridProps) {
   return (
-    <Section tone="chalk">
+    <Section>
       <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
         <div>
           <Eyebrow>{eyebrow}</Eyebrow>

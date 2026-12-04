@@ -5,6 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef } from "react";
 import { Close } from "@/components/icons";
+import { Wordmark } from "@/components/icons/Wordmark";
 import { navLinks, siteConfig } from "@/content/site";
 import { dur, ease } from "@/lib/motion";
 
@@ -65,20 +66,23 @@ export function MobileMenu({ open, onClose }: MobileMenuProps) {
           role="dialog"
           aria-modal="true"
           aria-label="Site menu"
-          className="fixed inset-0 z-[60] flex flex-col bg-ink text-paper lg:hidden"
+          className="fixed inset-0 z-[60] flex flex-col bg-paper text-ink lg:hidden"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           transition={{ duration: dur.fast, ease }}
         >
           <div className="flex h-20 items-center justify-between px-gutter">
-            <span className="font-display text-xl">{siteConfig.shortName}</span>
+            <span>
+              <span className="sr-only">{siteConfig.name}</span>
+              <Wordmark className="h-4 w-auto" />
+            </span>
             <button
               ref={closeRef}
               type="button"
               onClick={onClose}
               aria-label="Close menu"
-              className="flex h-10 w-10 items-center justify-center focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-paper"
+              className="flex h-10 w-10 items-center justify-center focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
             >
               <Close className="h-6 w-6" />
             </button>
@@ -99,7 +103,7 @@ export function MobileMenu({ open, onClose }: MobileMenuProps) {
                   href={link.href}
                   onClick={onClose}
                   aria-current={pathname === link.href ? "page" : undefined}
-                  className="block py-2 font-display text-display-m focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-paper"
+                  className="block py-2 font-display text-display-m focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink"
                 >
                   {link.label}
                 </Link>
@@ -107,8 +111,8 @@ export function MobileMenu({ open, onClose }: MobileMenuProps) {
             ))}
           </nav>
 
-          <div className="border-t border-graphite px-gutter py-8 text-caption text-hairline">
-            <a href={`mailto:${siteConfig.email}`} className="hover:text-paper">
+          <div className="border-t border-hairline px-gutter py-8 text-caption text-ash">
+            <a href={`mailto:${siteConfig.email}`} className="hover:text-ink">
               {siteConfig.email}
             </a>
           </div>

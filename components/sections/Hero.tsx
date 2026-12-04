@@ -1,83 +1,33 @@
-import { Container } from "@/components/layout";
-import { ImageReveal, Reveal, TextReveal } from "@/components/motion";
-import { Button, Eyebrow } from "@/components/ui";
+import { otbMarkerStrokes, otbMarkerViewBox } from "@/components/icons/otbMarker";
+import { Wordmark } from "@/components/icons/Wordmark";
+import { DrawSurface, MarkerDraw } from "@/components/motion";
+import { Button } from "@/components/ui";
 
 type HeroProps = {
-  eyebrow: string;
-  pillars: string[];
+  /** The brand name, read by screen readers in place of the logo. */
   title: string;
-  emphasis: string;
-  positioning: string;
-  image: string;
-  imageAlt: string;
   ctaLabel: string;
   ctaHref: string;
 };
 
-export function Hero({
-  eyebrow,
-  pillars,
-  title,
-  emphasis,
-  positioning,
-  image,
-  imageAlt,
-  ctaLabel,
-  ctaHref,
-}: HeroProps) {
+export function Hero({ title, ctaLabel, ctaHref }: HeroProps) {
   return (
-    <section className="relative flex min-h-[calc(100svh-5rem)] flex-col justify-end overflow-hidden bg-ink text-paper">
-      <ImageReveal
-        src={image}
-        alt={imageAlt}
-        fill
-        priority
-        sizes="100vw"
-        containerClassName="absolute inset-0 rounded-none"
-        className="object-cover"
-      />
-      <div
-        aria-hidden="true"
-        className="absolute inset-0 bg-gradient-to-t from-ink/85 via-ink/30 to-ink/10"
-      />
+    <DrawSurface className="relative flex min-h-[100svh] flex-col justify-center overflow-hidden bg-paper text-ink">
+      <div className="relative flex h-[75vw] items-center justify-center md:h-auto md:flex-1 md:py-12">
+        <MarkerDraw
+          strokes={otbMarkerStrokes}
+          viewBox={otbMarkerViewBox}
+          className="pointer-events-none absolute left-[4%] top-[10%] h-[80%] w-[92%] text-marker md:left-[10%] md:w-[80%]"
+        />
+        <h1 className="pointer-events-none relative w-[88%] max-w-[1600px]">
+          <span className="sr-only">{title}</span>
+          <Wordmark className="block h-auto w-full" />
+        </h1>
+      </div>
 
-      <Container className="relative z-10 flex flex-col gap-16 pb-16 pt-32 md:pb-20">
-        <div>
-          <Eyebrow dark>{eyebrow}</Eyebrow>
-          <TextReveal
-            as="h1"
-            text={title}
-            emphasis={emphasis}
-            delay={0.15}
-            className="mt-6 max-w-4xl font-display text-display-xl text-paper"
-          />
-          <Reveal
-            as="p"
-            delay={0.6}
-            className="mt-8 max-w-xl text-body-l text-paper/80"
-          >
-            {positioning}
-          </Reveal>
-          <Reveal delay={0.75} className="mt-10">
-            <Button href={ctaHref} variant="inverse">
-              {ctaLabel}
-            </Button>
-          </Reveal>
-        </div>
-
-        <Reveal delay={0.9}>
-          <ul className="flex flex-wrap divide-x divide-paper/20 border-t border-paper/20 pt-6">
-            {pillars.map((pillar) => (
-              <li
-                key={pillar}
-                className="px-4 text-eyebrow uppercase text-paper/70 first:pl-0"
-              >
-                {pillar}
-              </li>
-            ))}
-          </ul>
-        </Reveal>
-      </Container>
-    </section>
+      <div className="relative flex justify-center pt-10 md:pb-[12svh] md:pt-0">
+        <Button href={ctaHref}>{ctaLabel}</Button>
+      </div>
+    </DrawSurface>
   );
 }

@@ -15,6 +15,8 @@ const config: Config = {
         hairline: "#E4E4E4",
         chalk: "#F4F4F4",
         paper: "#FFFFFF",
+        marker: "#D9774E",
+        beige: "#E8D9BE",
       },
       fontFamily: {
         display: ["var(--font-display)", "Georgia", "serif"],
@@ -28,6 +30,14 @@ const config: Config = {
         "display-l": [
           "clamp(2.5rem, 6vw, 5rem)",
           { lineHeight: "0.95", letterSpacing: "-0.02em" },
+        ],
+        band: [
+          "clamp(2rem, 4.8vw, 4rem)",
+          { lineHeight: "0.95", letterSpacing: "-0.02em" },
+        ],
+        "display-s": [
+          "clamp(1.75rem, 3.1vw, 2.875rem)",
+          { lineHeight: "1.1", letterSpacing: "-0.02em" },
         ],
         "display-m": [
           "clamp(2rem, 4vw, 3.25rem)",
@@ -52,7 +62,17 @@ const config: Config = {
       transitionTimingFunction: {
         "expo-out": "cubic-bezier(0.16, 1, 0.3, 1)",
       },
+      opacity: {
+        85: "0.85",
+      },
+      boxShadow: {
+        glow: "0 0 28px 2px rgb(232 217 190 / 0.45)",
+      },
       keyframes: {
+        driftUp: {
+          "0%": { transform: "translateY(0%)" },
+          "100%": { transform: "translateY(-50%)" },
+        },
         marquee: {
           "0%": { transform: "translateX(0%)" },
           "100%": { transform: "translateX(-50%)" },
@@ -60,6 +80,11 @@ const config: Config = {
       },
       animation: {
         marquee: "marquee 32s linear infinite",
+        "band-right": "marquee 45s linear infinite reverse",
+        "slide-left": "marquee 60s linear infinite",
+        "slide-right": "marquee 54s linear infinite reverse",
+        "drift-up": "driftUp 28s linear infinite",
+        "drift-up-slow": "driftUp 36s linear infinite",
       },
     },
   },

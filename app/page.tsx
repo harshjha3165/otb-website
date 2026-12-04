@@ -1,19 +1,18 @@
 import type { Metadata } from "next";
 import {
-  AboutPreview,
-  BrandGrid,
-  CTA,
-  FeaturedExperiences,
+  Collective,
   Hero,
-  ProcessTimeline,
+  HeroStatement,
+  PhaseGrid,
   ServicesOverview,
+  WordBand,
   Testimonials,
 } from "@/components/sections";
 import { approach } from "@/content/approach";
-import { brands } from "@/content/brands";
-import { experienceTypes } from "@/content/experiences";
+import { brands, collectiveCopy } from "@/content/brands";
+import { creators } from "@/content/creators";
 import { services } from "@/content/services";
-import { aboutCopy, siteConfig, testimonials } from "@/content/site";
+import { homeIntro, siteConfig, testimonials } from "@/content/site";
 import { pageMetadata } from "@/lib/metadata";
 
 export const metadata: Metadata = {
@@ -32,25 +31,32 @@ export default function HomePage() {
   return (
     <>
       <Hero
-        eyebrow={siteConfig.eyebrow}
-        pillars={siteConfig.pillars}
-        title="Great brands aren't advertised. They're experienced."
-        emphasis="experienced"
-        positioning={siteConfig.positioning}
-        image="/images/photos/hero-editorial.jpg"
-        imageAlt="An OTB brand experience in motion"
-        ctaLabel="Start a conversation"
+        title={siteConfig.name}
+        ctaLabel="Let's talk"
         ctaHref="/contact"
       />
 
-      <AboutPreview
-        eyebrow="About Us"
-        title="Cultural relevance, built on purpose."
-        paragraph={aboutCopy.paragraphs[0]!}
-        image="/images/photos/about-office.jpg"
-        imageAlt="Inside the OTB studio"
-        ctaLabel="More about OTB"
-        ctaHref="/about"
+      <HeroStatement
+        label="About us"
+        title={homeIntro}
+        linkLabel="More about us"
+        linkHref="/about"
+      />
+
+      <HeroStatement
+        className="pt-0"
+        label="What we believe"
+        title="Great brands aren't advertised. They're experienced."
+        emphasis="experienced"
+        linkLabel="See our approach"
+        linkHref="/approach"
+      />
+
+      <Collective
+        community={collectiveCopy.creators}
+        creators={creators}
+        brandsIntro={collectiveCopy.brands}
+        brands={brands}
       />
 
       <ServicesOverview
@@ -59,28 +65,13 @@ export default function HomePage() {
         pillars={services}
         ctaLabel="See all services"
         ctaHref="/services"
+        footer={<WordBand words={siteConfig.pillars} />}
       />
 
-      <ProcessTimeline
+      <PhaseGrid
         eyebrow="Our Approach"
         title="A six-phase framework for lasting brand value."
         phases={approach}
-      />
-
-      <FeaturedExperiences
-        eyebrow="Experience Curation"
-        title="Brand experiences worth remembering."
-        experiences={experienceTypes}
-        ctaLabel="Explore experiences"
-        ctaHref="/experiences"
-      />
-
-      <BrandGrid
-        eyebrow="Our Brands"
-        title="Brands who've trusted us with the moment."
-        brands={brands.slice(0, 8)}
-        ctaLabel="View all partners"
-        ctaHref="/brands"
       />
 
       <Testimonials
@@ -89,12 +80,11 @@ export default function HomePage() {
         testimonials={testimonials}
       />
 
-      <CTA
+      <HeroStatement
+        label="Get in touch"
         title="Ready to build something worth remembering?"
-        emphasis="remembering"
-        description={siteConfig.positioning}
-        ctaLabel="Get in touch"
-        ctaHref="/contact"
+        linkLabel="Let's talk"
+        linkHref="/contact"
       />
     </>
   );

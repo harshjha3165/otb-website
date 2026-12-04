@@ -11,6 +11,9 @@ const variantStyles = {
     "border-ink bg-transparent text-ink hover:bg-ink hover:text-paper",
   inverse:
     "border-paper bg-paper text-ink hover:bg-transparent hover:text-paper",
+  // For dark sections: plain white text that gains its box on hover or focus.
+  reveal:
+    "border-transparent bg-transparent text-paper hover:border-paper hover:bg-paper hover:text-ink focus-visible:border-paper focus-visible:bg-paper focus-visible:text-ink focus-visible:outline-paper",
 } as const;
 
 type Variant = keyof typeof variantStyles;
