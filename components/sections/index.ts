@@ -5,5 +5,7 @@ export { ServicesOverview } from "./ServicesOverview";
 export { WordBand } from "./WordBand";
 export { PhaseGrid } from "./PhaseGrid";
 export { BrandGrid } from "./BrandGrid";
+export { ServicePillars } from "./ServicePillars";
+export { CreatorGrid } from "./CreatorGrid";
 export { Testimonials } from "./Testimonials";
 export { CTA } from "./CTA";

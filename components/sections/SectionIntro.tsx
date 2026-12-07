@@ -1,7 +1,8 @@
 import Link from "next/link";
 import { ArrowRight } from "@/components/icons";
 import { Reveal, TextReveal } from "@/components/motion";
-import { Eyebrow } from "@/components/ui";
+import { Button, Eyebrow } from "@/components/ui";
+import { cn } from "@/lib/utils";
 
 export type SectionIntroProps = {
   label: string;
@@ -9,6 +10,8 @@ export type SectionIntroProps = {
   emphasis?: string;
   linkLabel?: string;
   linkHref?: string;
+  /** White on black, with the link set as a button that boxes in on hover. */
+  dark?: boolean;
 };
 
 /** The editorial opening shared by the home sections: a small label on the
@@ -19,10 +22,14 @@ export function SectionIntro({
   emphasis,
   linkLabel,
   linkHref,
+  dark = false,
 }: SectionIntroProps) {
   return (
     <div className="grid gap-8 lg:grid-cols-12 lg:gap-6">
-      <Eyebrow className="self-start text-ink lg:col-span-3 lg:pt-4">
+      <Eyebrow
+        dark={dark}
+        className={cn("self-start lg:col-span-3 lg:pt-4", dark ? "text-paper" : "text-ink")}
+      >
         {label}
       </Eyebrow>
 
@@ -31,9 +38,20 @@ export function SectionIntro({
           as="h2"
           text={title}
           emphasis={emphasis}
-          className="max-w-4xl font-sans text-display-m font-semibold text-ink"
+          className={cn(
+            "max-w-4xl font-sans text-display-m font-semibold",
+            dark ? "text-paper" : "text-ink"
+          )}
         />
-        {linkHref && linkLabel && (
+        {linkHref && linkLabel && dark && (
+          // Pulled left by the button's padding so its text lines up with the heading.
+          <Reveal delay={0.4} className="-ml-7 mt-10">
+            <Button href={linkHref} variant="reveal">
+              {linkLabel}
+            </Button>
+          </Reveal>
+        )}
+        {linkHref && linkLabel && !dark && (
           <Reveal delay={0.4} className="mt-12">
             <Link
               href={linkHref}

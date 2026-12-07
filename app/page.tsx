@@ -81,6 +81,7 @@ export default function HomePage() {
       />
 
       <HeroStatement
+        dark
         label="Get in touch"
         title="Ready to build something worth remembering?"
         linkLabel="Let's talk"

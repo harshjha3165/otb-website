@@ -32,8 +32,8 @@ function CreatorCards({ creators, copy }: { creators: Creator[]; copy?: boolean 
   );
 }
 
-/** Two rows of creator photos sliding in opposite directions. Hover or keyboard
- * focus pauses a row; with reduced motion the rows scroll by hand instead. */
+/** Two rows of creator photos sliding steadily in opposite directions. With
+ * reduced motion the rows scroll by hand instead. */
 export function CreatorSlider({ creators }: { creators: Creator[] }) {
   const middle = Math.ceil(creators.length / 2);
   const rows = [creators.slice(0, middle), creators.slice(middle)];
@@ -44,7 +44,7 @@ export function CreatorSlider({ creators }: { creators: Creator[] }) {
         <div key={i} className="overflow-hidden motion-reduce:overflow-x-auto">
           <div
             className={cn(
-              "flex w-max hover:[animation-play-state:paused] focus-within:[animation-play-state:paused] motion-reduce:animate-none",
+              "flex w-max motion-reduce:animate-none",
               i === 0 ? "animate-slide-left" : "animate-slide-right"
             )}
           >

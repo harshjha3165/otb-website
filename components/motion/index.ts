@@ -8,3 +8,4 @@ export { Counter } from "./Counter";
 export { SmoothScroll } from "./SmoothScroll";
 export { MarkerDraw } from "./MarkerDraw";
 export { DrawSurface } from "./DrawSurface";
+export { WalkingFigures } from "./WalkingFigures";

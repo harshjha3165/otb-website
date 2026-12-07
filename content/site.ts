@@ -21,24 +21,48 @@ export const siteConfig = {
   pillars: ["Brands", "Creators", "Experiences"],
   positioning:
     "Building brands through creators, culture, and unforgettable experiences.",
-  closingLine: "Let's build something worth remembering.",
   email: "chatwithotb@gmail.com",
   instagramHandle: "@outofthebox.in",
   instagramUrl: "https://instagram.com/outofthebox.in",
 };
 
 export const navLinks: NavLink[] = [
+  { label: "Home", href: "/" },
   { label: "About", href: "/about" },
-  { label: "Approach", href: "/approach" },
-  { label: "Services", href: "/services" },
-  { label: "Creator Network", href: "/creator-network" },
-  { label: "Experiences", href: "/experiences" },
-  { label: "Brands", href: "/brands" },
-  { label: "Contact", href: "/contact" },
+  { label: "Work", href: "/work" },
+  { label: "Connect", href: "/contact" },
 ];
 
-export const footerLinks: NavLink[] = [
+// The Work page: services, brands and creators together.
+export const workCopy = {
+  eyebrow: "Work",
+  title: "What we do, and who we do it with.",
+  emphasis: "with",
+  description:
+    "Our three pillars of work, the brands we've partnered with, and the creators in our community.",
+  sections: [
+    { label: "Services", href: "#services" },
+    { label: "Brands", href: "#brands" },
+    { label: "Creators", href: "#creators" },
+  ],
+  brands: { eyebrow: "Brands", title: "Brands we've worked with." },
+  creators: {
+    eyebrow: "Community",
+    title: "The creators in our community.",
+    ctaLabel: "Join the community",
+  },
+};
+
+export const menuCopy = {
+  open: "Menu",
+  close: "Close",
+  contactPrompt: "Start a conversation",
+};
+
+// Every page, for the sitemap.
+export const pageLinks: NavLink[] = [
   { label: "About", href: "/about" },
+  { label: "Work", href: "/work" },
   { label: "Approach", href: "/approach" },
   { label: "Services", href: "/services" },
   { label: "Creator Network", href: "/creator-network" },
