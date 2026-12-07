@@ -22,7 +22,8 @@ Open [http://localhost:3000](http://localhost:3000).
 | `npm run start` | Serve the production build (`npm run build` first) |
 | `npm run typecheck` | `tsc --noEmit`, no build |
 | `npm run lint` | ESLint via `next lint` |
-| `npm run deploy:preview` | Build a static copy and publish it to GitHub Pages |
+| `npm run deploy` | Build the site and publish it on otbhouse.in (GitHub Pages) |
+| `npm run deploy:preview` | Build a static copy and publish it at the github.io address |
 
 ## Stack
 
@@ -50,17 +51,22 @@ public/
 Content is separated from markup on purpose: sections take typed props from
 `content/`, so copy changes rarely touch component code.
 
-## Review preview
+## Publishing
 
-`npm run deploy:preview` pushes the built site to the `gh-pages` branch. The
-preview asks search engines not to index it. To publish it on a custom domain,
-set the DNS record first, then run
-`PAGES_DOMAIN=preview.otbhouse.in npm run deploy:preview`.
+The site is hosted on GitHub Pages from the `gh-pages` branch.
+
+- `npm run deploy` publishes it on otbhouse.in, where search engines may list
+  it. The domain's DNS (GoDaddy) must point to GitHub Pages: four A records
+  for `@` (185.199.108.153, .109.153, .110.153, .111.153) and a `www` CNAME to
+  `harshjha3165.github.io`. Leave the MX and TXT records alone: they run
+  OTB's Google Workspace email.
+- `npm run deploy:preview` publishes it at the github.io address instead and
+  asks search engines not to list it. Once the domain is live, GitHub
+  redirects the github.io address to the domain, so use one or the other.
 
 ## Before launch
 
 - Confirm permission to use the people shown in the three service photos.
-- Connect the contact form; it does not send anything yet.
 
 ## Notes for future work
 

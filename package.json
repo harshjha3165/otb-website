@@ -9,7 +9,8 @@
     "lint": "next lint",
     "typecheck": "tsc --noEmit",
     "fonts": "bash scripts/fetch-fonts.sh",
-    "deploy:preview": "bash scripts/deploy-preview.sh"
+    "deploy:preview": "bash scripts/deploy-preview.sh",
+    "deploy": "PAGES_DOMAIN=otbhouse.in bash scripts/deploy-preview.sh"
   },
   "dependencies": {
     "clsx": "2.1.1",

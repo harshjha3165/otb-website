@@ -1,5 +1,8 @@
 #!/usr/bin/env bash
 # Build a static copy of the site and publish it to the gh-pages branch.
+# With PAGES_DOMAIN set (npm run deploy publishes to otbhouse.in), the site is
+# served from that domain and search engines may list it. Without it, the
+# site is served at <user>.github.io/<repo> and asks not to be listed.
 # Builds in a temporary folder, so a running dev server is not disturbed.
 set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
@@ -16,7 +19,11 @@ rsync -a --exclude node_modules --exclude .next --exclude .git \
   --exclude _originals --exclude '*.pdf' --exclude .DS_Store \
   --exclude public/images/photos/README.md "$ROOT/" "$WORK/src/"
 ln -s "$ROOT/node_modules" "$WORK/src/node_modules"
-(cd "$WORK/src" && GITHUB_PAGES=true PAGES_BASE_PATH="$BASE" SITE_PREVIEW=true npm run build)
+# Only the real domain is listed by search engines; the github.io copy asks
+# not to be, so Google never shows two versions of the site.
+PREVIEW="true"
+if [ -n "$DOMAIN" ]; then PREVIEW="false"; fi
+(cd "$WORK/src" && GITHUB_PAGES=true PAGES_BASE_PATH="$BASE" SITE_PREVIEW="$PREVIEW" npm run build)
 
 OUT="$WORK/src/out"
 touch "$OUT/.nojekyll"
