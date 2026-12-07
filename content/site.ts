@@ -59,16 +59,27 @@ export const gateCopy = {
   title: "Enter your PIN.",
   label: "Four-digit PIN",
   error: "That PIN didn't work. Try again.",
-  help: "Need a PIN? Write to",
+  help: {
+    question: "Need a PIN?",
+    title: "Reserved for our community.",
+    body: "Access is extended personally to members of the Out of the Box community. Our apologies that the door is closed for now. We hope to welcome you soon.",
+    close: "Close",
+  },
   // Shown once the right PIN is entered, one line at a time, before the
   // site opens.
   welcome: {
-    eyebrow: "A global community",
     lines: [
-      "Welcome to Out of the Box.",
-      "A community built on meaningful connection.",
-      "Conversations of real value, across the globe.",
-    ],
+      { title: "Welcome to Out of the Box." },
+      {
+        title: "A community built on meaningful connections.",
+        body: "Out of the Box – OTB brings together creators, brands and like-minded individuals through culture and curated experiences that inspire lasting connections.",
+      },
+      {
+        title: "Conversations of real value, across the globe.",
+        body: "Creating high-value conversations and meaningful connections through experiences that bring communities together across the globe.",
+      },
+    ] as { title: string; body?: string }[],
+    back: "Back",
     next: "Next",
     enter: "Enter",
   },

@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, type ChangeEvent } from "react";
-import { ArrowRight } from "@/components/icons";
+import { ArrowRight, Close } from "@/components/icons";
 import { Wordmark } from "@/components/icons/Wordmark";
 import { gateCopy, siteConfig } from "@/content/site";
 import { ACCESS_PIN, isUnlocked, unlock } from "@/lib/access";
@@ -32,6 +32,18 @@ export function AccessGate() {
   const inputRef = useRef<HTMLInputElement>(null);
   const [line, setLine] = useState(0);
   const buttonRef = useRef<HTMLButtonElement>(null);
+  const [helpOpen, setHelpOpen] = useState(false);
+  const helpButtonRef = useRef<HTMLButtonElement>(null);
+  const helpCloseRef = useRef<HTMLButtonElement>(null);
+
+  useEffect(() => {
+    if (helpOpen) helpCloseRef.current?.focus();
+  }, [helpOpen]);
+
+  const closeHelp = () => {
+    setHelpOpen(false);
+    helpButtonRef.current?.focus();
+  };
 
   useEffect(() => {
     if (isUnlocked()) setHidden(true);
@@ -41,6 +53,14 @@ export function AccessGate() {
   useEffect(() => {
     if (stage === "welcome") buttonRef.current?.focus();
   }, [stage]);
+
+  // The buttons move between the first line and the rest; if the one in
+  // focus went away, put focus on Next.
+  useEffect(() => {
+    if (stage === "welcome" && document.activeElement === document.body) {
+      buttonRef.current?.focus();
+    }
+  }, [line, stage]);
 
   const reducedMotion = () =>
     window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -73,6 +93,10 @@ export function AccessGate() {
     }, 180);
   };
 
+  const back = () => {
+    setLine((n) => Math.max(0, n - 1));
+  };
+
   const enter = () => {
     if (leaving) return;
     setLeaving(true);
@@ -85,10 +109,36 @@ export function AccessGate() {
   const lines = gateCopy.welcome.lines;
   const lastLine = line === lines.length - 1;
 
-  // The eyebrow rises in first, then the first line; later lines follow
-  // each click.
+  // The headline rises in, then the sentence under it.
   const rise = "animate-rise-in motion-reduce:animate-none";
   const after = (step: number) => ({ animationDelay: `${100 + step * 160}ms` });
+
+  const nextButton = (
+    <button
+      ref={buttonRef}
+      type="button"
+      onClick={lastLine ? enter : () => setLine((n) => n + 1)}
+      className="group inline-flex items-center gap-2.5 border border-paper bg-paper px-5 py-4 text-body font-medium tracking-[-0.01em] text-ink transition-colors duration-300 ease-expo-out hover:bg-transparent hover:text-paper focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-paper sm:px-8"
+    >
+      <span>{lastLine ? gateCopy.welcome.enter : gateCopy.welcome.next}</span>
+      <ArrowRight className="h-4 w-4 shrink-0 transition-transform duration-300 ease-expo-out group-hover:translate-x-1" />
+    </button>
+  );
+
+  // Where they are: one short bar per line.
+  const progress = (
+    <div aria-hidden="true" className="flex shrink-0 gap-1.5 sm:gap-2">
+      {lines.map((_, i) => (
+        <span
+          key={i}
+          className={cn(
+            "h-px w-4 transition-colors duration-500 ease-expo-out sm:w-8",
+            i <= line ? "bg-paper" : "bg-paper/20",
+          )}
+        />
+      ))}
+    </div>
+  );
 
   return (
     <div
@@ -119,57 +169,61 @@ export function AccessGate() {
 
       {stage === "welcome" ? (
         <div className="flex flex-1 flex-col items-center justify-center px-6 text-center">
-          <p
-            style={after(0)}
-            className={cn(
-              rise,
-              "text-eyebrow font-medium uppercase tracking-[0.32em] text-paper/60",
-            )}
-          >
-            {gateCopy.welcome.eyebrow}
-          </p>
-          {/* Re-keyed per line so each one rises in fresh. */}
-          <h2
+          {/* A fixed-height stage, so the button stays put whether a line
+              is short, long or has a sentence under it. Re-keyed per line so
+              each one rises in fresh. */}
+          <div
             key={line}
-            id="access-gate-title"
-            aria-live="polite"
-            style={after(line === 0 ? 1 : 0)}
-            className={cn(
-              rise,
-              // Room for three lines, so the button doesn't jump between
-              // lines of different length.
-              "mt-6 flex min-h-[3em] max-w-5xl items-center justify-center font-display text-display-l leading-[0.95] tracking-[-0.02em]",
-            )}
+            className="flex min-h-[21rem] flex-col sm:min-h-[18rem] items-center justify-center"
           >
-            <span className="[text-wrap:balance]">{lines[line]}</span>
-          </h2>
-
-          <div className="mt-10 flex flex-col items-center gap-8">
-            <button
-              ref={buttonRef}
-              type="button"
-              onClick={lastLine ? enter : () => setLine((n) => n + 1)}
-              className="group inline-flex items-center gap-2.5 border border-paper bg-paper px-9 py-4 text-body font-medium tracking-[-0.01em] text-ink transition-colors duration-300 ease-expo-out hover:bg-transparent hover:text-paper focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-paper"
+            <h2
+              id="access-gate-title"
+              aria-live="polite"
+              style={after(0)}
+              className={cn(
+                rise,
+                "max-w-5xl font-display text-display-l leading-[0.95] tracking-[-0.02em] [text-wrap:balance]",
+              )}
             >
-              <span>
-                {lastLine ? gateCopy.welcome.enter : gateCopy.welcome.next}
-              </span>
-              <ArrowRight className="h-4 w-4 shrink-0 transition-transform duration-300 ease-expo-out group-hover:translate-x-1" />
-            </button>
-
-            {/* Where they are: one short bar per line. */}
-            <div aria-hidden="true" className="flex gap-2">
-              {lines.map((_, i) => (
-                <span
-                  key={i}
-                  className={cn(
-                    "h-px w-8 transition-colors duration-500 ease-expo-out",
-                    i <= line ? "bg-paper" : "bg-paper/20",
-                  )}
-                />
-              ))}
-            </div>
+              {lines[line]?.title}
+            </h2>
+            {lines[line]?.body && (
+              <p
+                style={after(1)}
+                className={cn(
+                  rise,
+                  "mt-8 max-w-[46ch] text-body-l text-paper/70 [text-wrap:balance]",
+                )}
+              >
+                {lines[line]?.body}
+              </p>
+            )}
           </div>
+
+          {line === 0 ? (
+            // First line: Next on its own, centred, with where they are below.
+            <div className="mt-8 flex flex-col items-center gap-8">
+              {nextButton}
+              {progress}
+            </div>
+          ) : (
+            // Later lines: Back on the left, Next on the right, where they
+            // are between.
+            <div className="mt-8 flex w-full max-w-lg items-center justify-between gap-3 px-2 sm:gap-4 sm:px-0">
+              <div className="flex flex-1 justify-start">
+                <button
+                  type="button"
+                  onClick={back}
+                  className="group inline-flex items-center gap-2.5 border border-paper/30 px-5 py-4 text-body font-medium tracking-[-0.01em] text-paper transition-colors duration-300 ease-expo-out hover:border-paper focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-paper sm:px-8"
+                >
+                  <ArrowRight className="h-4 w-4 shrink-0 rotate-180 transition-transform duration-300 ease-expo-out group-hover:-translate-x-1" />
+                  <span>{gateCopy.welcome.back}</span>
+                </button>
+              </div>
+              {progress}
+              <div className="flex flex-1 justify-end">{nextButton}</div>
+            </div>
+          )}
         </div>
       ) : (
         <>
@@ -260,22 +314,92 @@ export function AccessGate() {
             </p>
           </div>
 
-          <p
+          <div
+            onClick={(event) => event.stopPropagation()}
             className={cn(
-              "pb-12 text-center text-caption text-paper/50 transition-opacity duration-500 ease-expo-out sm:pb-14",
+              "flex justify-center pb-12 transition-opacity duration-500 ease-expo-out sm:pb-14",
               stage === "fading" && "opacity-0",
             )}
           >
-            {gateCopy.help}{" "}
-            <a
-              href={`mailto:${siteConfig.email}`}
-              onClick={(event) => event.stopPropagation()}
-              className="text-paper/80 underline decoration-paper/30 underline-offset-4 transition-colors hover:text-paper hover:decoration-paper focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-paper"
+            <button
+              ref={helpButtonRef}
+              type="button"
+              aria-haspopup="dialog"
+              onClick={() => setHelpOpen(true)}
+              className="text-caption text-paper/60 underline decoration-paper/25 underline-offset-[6px] transition-colors hover:text-paper hover:decoration-paper focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-paper"
             >
-              {siteConfig.email}
-            </a>
-          </p>
+              {gateCopy.help.question}
+            </button>
+          </div>
         </>
+      )}
+      {helpOpen && (
+        // The note, centred over the dimmed PIN screen. Its lines appear one
+        // after another.
+        <div
+          onClick={(event) => {
+            event.stopPropagation();
+            closeHelp();
+          }}
+          className="absolute inset-0 z-10 flex animate-fade-up items-center justify-center bg-ink/75 px-6 backdrop-blur-md motion-reduce:animate-none"
+        >
+          <div
+            id="access-gate-help"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="access-gate-help-title"
+            onClick={(event) => event.stopPropagation()}
+            onKeyDown={(event) => {
+              if (event.key === "Escape") closeHelp();
+              // The close button is the only stop; keep focus in the note.
+              if (event.key === "Tab") event.preventDefault();
+            }}
+            className="relative w-full max-w-md animate-rise-in border border-paper/15 bg-graphite px-8 pb-12 pt-14 text-center motion-reduce:animate-none sm:px-12"
+          >
+            <button
+              ref={helpCloseRef}
+              type="button"
+              onClick={closeHelp}
+              aria-label={gateCopy.help.close}
+              className="absolute right-3 top-3 p-2 text-paper/50 transition-colors hover:text-paper focus-visible:outline focus-visible:outline-2 focus-visible:outline-paper"
+            >
+              <Close className="h-4 w-4" />
+            </button>
+            <p
+              style={after(1)}
+              className={cn(
+                rise,
+                "text-eyebrow font-medium uppercase tracking-[0.32em] text-paper/50",
+              )}
+            >
+              {gateCopy.help.question}
+            </p>
+            <h3
+              id="access-gate-help-title"
+              style={after(2)}
+              className={cn(
+                rise,
+                "mt-5 font-display text-[2rem] leading-[1.05] tracking-[-0.01em] [text-wrap:balance]",
+              )}
+            >
+              {gateCopy.help.title}
+            </h3>
+            <span
+              aria-hidden="true"
+              style={after(3)}
+              className={cn(rise, "mx-auto mt-7 block h-px w-10 bg-paper/25")}
+            />
+            <p
+              style={after(4)}
+              className={cn(
+                rise,
+                "mt-7 text-caption text-paper/70 [text-wrap:pretty]",
+              )}
+            >
+              {gateCopy.help.body}
+            </p>
+          </div>
+        </div>
       )}
     </div>
   );
