@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import { AccessGate, Footer, Nav } from "@/components/layout";
 import { MotionProvider, SmoothScroll } from "@/components/motion";
 import { siteConfig } from "@/content/site";
-import { accessScript } from "@/lib/access";
 import { display, sans } from "@/lib/fonts";
 import "./globals.css";
 
@@ -63,17 +62,13 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    // The head script below may mark <html> before React loads, hence
+    // The PIN screen marks <html> once the PIN is entered, hence
     // suppressHydrationWarning.
     <html
       lang="en"
       className={`${sans.variable} ${display.variable}`}
       suppressHydrationWarning
     >
-      <head>
-        {/* eslint-disable-next-line react/no-danger */}
-        <script dangerouslySetInnerHTML={{ __html: accessScript }} />
-      </head>
       <body>
         <script
           type="application/ld+json"

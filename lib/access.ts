@@ -5,37 +5,35 @@
  * the page's code and a determined visitor could read it or skip the screen.
  * It keeps casual visitors out and makes entry feel exclusive. Anything truly
  * private needs protection at the hosting level instead.
+ *
+ * Nothing is remembered: every visit, reload or new tab asks for the PIN
+ * again. Moving between pages inside the site does not.
  */
 
 /** Change this to change the PIN. */
 export const ACCESS_PIN = "0666";
 
-/** How long a browser stays let in after the right PIN. */
-const ACCESS_DAYS = 30;
-
-const STORAGE_KEY = "otb-access";
 const UNLOCKED_ATTRIBUTE = "data-unlocked";
 const UNLOCK_EVENT = "otb:unlocked";
 
-/**
- * Runs in <head> before the page paints: lets returning visitors straight in,
- * so neither the PIN screen nor the hidden site ever flashes.
- */
-export const accessScript = `try{var t=+localStorage.getItem("${STORAGE_KEY}");if(t&&Date.now()-t<${
-  ACCESS_DAYS * 864e5
-})document.documentElement.setAttribute("${UNLOCKED_ATTRIBUTE}","")}catch(e){}`;
+/** Browsers let in by an earlier version, which remembered visitors. */
+const OLD_STORAGE_KEY = "otb-access";
 
 export function isUnlocked() {
   return document.documentElement.hasAttribute(UNLOCKED_ATTRIBUTE);
 }
 
-/** Shows the site and remembers this browser. */
-export function unlock() {
+/** Clears what the earlier version stored, so it isn't left behind. */
+export function forgetOldAccess() {
   try {
-    localStorage.setItem(STORAGE_KEY, String(Date.now()));
+    localStorage.removeItem(OLD_STORAGE_KEY);
   } catch {
-    // Private browsing can block storage; they will just be asked again.
+    // Storage can be blocked; there is then nothing to clear.
   }
+}
+
+/** Shows the site, for this page load only. */
+export function unlock() {
   document.documentElement.setAttribute(UNLOCKED_ATTRIBUTE, "");
   window.dispatchEvent(new Event(UNLOCK_EVENT));
 }

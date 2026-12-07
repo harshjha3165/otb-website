@@ -4,7 +4,7 @@ import { useEffect, useRef, useState, type ChangeEvent } from "react";
 import { ArrowRight, Close } from "@/components/icons";
 import { Wordmark } from "@/components/icons/Wordmark";
 import { gateCopy, siteConfig } from "@/content/site";
-import { ACCESS_PIN, isUnlocked, unlock } from "@/lib/access";
+import { ACCESS_PIN, forgetOldAccess, unlock } from "@/lib/access";
 import { cn } from "@/lib/utils";
 
 const LENGTH = ACCESS_PIN.length;
@@ -16,9 +16,9 @@ type Stage = "pin" | "fading" | "welcome";
 
 /**
  * A black screen in front of the site that opens with a four-digit PIN,
- * shows a short welcome a line at a time, then lifts away like a curtain. Visitors who entered
- * the PIN recently never see it (see lib/access.ts). One real input sits over
- * the four boxes, so typing, pasting, deleting and phone number pads all work
+ * shows a short welcome a line at a time, then lifts away like a curtain. It
+ * asks on every visit and reload (see lib/access.ts). One real input sits
+ * over the four boxes, so typing, pasting, deleting and phone number pads all work
  * as normal.
  */
 export function AccessGate() {
@@ -46,8 +46,8 @@ export function AccessGate() {
   };
 
   useEffect(() => {
-    if (isUnlocked()) setHidden(true);
-    else inputRef.current?.focus();
+    forgetOldAccess();
+    inputRef.current?.focus();
   }, []);
 
   useEffect(() => {
