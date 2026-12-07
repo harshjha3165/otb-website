@@ -1,21 +1,24 @@
 "use client";
 
-import { useEffect, useRef, useState, type FormEvent, type KeyboardEvent } from "react";
-import { ArrowRight } from "@/components/icons";
+import { useEffect, useId, useRef, useState, type FormEvent } from "react";
 import { Button, Eyebrow } from "@/components/ui";
 import { contactCopy, type Audience, type FormField } from "@/content/contact";
 import { formService } from "@/lib/form-service";
 import { cn } from "@/lib/utils";
+import { AudienceChooser, type ChooserStyle } from "./AudienceChooser";
 
-type ContactFormProps = {
+type DirectContactProps = {
   email: string;
   instagramHandle: string;
   instagramUrl: string;
 };
 
-type Status = "idle" | "sending" | "sent" | "failed" | "not-connected";
+type ContactFormProps = DirectContactProps & {
+  /** How visitors pick Brand or Creator. */
+  chooser?: ChooserStyle;
+};
 
-const audiences: Audience[] = ["brand", "creator"];
+type Status = "idle" | "sending" | "sent" | "failed" | "not-connected";
 
 const cleanHandle = (value: string) =>
   value
@@ -43,14 +46,20 @@ function problemWith(field: FormField, raw: string): string | null {
 
 /** The Connect page form: visitors choose Brand or Creator, then fill in the
  * matching fields. Details typed in one form carry over to the other. */
-export function ContactForm({ email, instagramHandle, instagramUrl }: ContactFormProps) {
+export function ContactForm({
+  email,
+  instagramHandle,
+  instagramUrl,
+  chooser = "words",
+}: ContactFormProps) {
+  // Keeps ids unique if more than one form is on a page.
+  const ids = useId();
   const [audience, setAudience] = useState<Audience>("brand");
   const [values, setValues] = useState<Record<string, string>>({});
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [status, setStatus] = useState<Status>("idle");
   const formRef = useRef<HTMLFormElement>(null);
   const thanksRef = useRef<HTMLHeadingElement>(null);
-  const tabRefs = useRef<Record<Audience, HTMLButtonElement | null>>({ brand: null, creator: null });
 
   const form = contactCopy.forms[audience];
 
@@ -74,14 +83,6 @@ export function ContactForm({ email, instagramHandle, instagramUrl }: ContactFor
     setErrors({});
     if (status !== "sending") setStatus("idle");
     window.history.replaceState(null, "", `#${next}`);
-  };
-
-  const onTabKey = (event: KeyboardEvent<HTMLButtonElement>) => {
-    if (!["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown"].includes(event.key)) return;
-    event.preventDefault();
-    const next = audience === "brand" ? "creator" : "brand";
-    choose(next);
-    tabRefs.current[next]?.focus();
   };
 
   const update = (field: string, value: string) => {
@@ -158,63 +159,24 @@ export function ContactForm({ email, instagramHandle, instagramUrl }: ContactFor
           ? contactCopy.errors.summary
           : "";
 
-  return (
-    <div className="grid gap-16 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-24">
-      {/* Chooser and direct contact. */}
-      <div className="flex flex-col gap-16 lg:sticky lg:top-28 lg:self-start">
-        <div>
-          <Eyebrow>{contactCopy.chooserLabel}</Eyebrow>
-          <div
-            role="tablist"
-            aria-label={contactCopy.chooserLabel}
-            className="mt-6 flex flex-row flex-wrap gap-x-8 gap-y-2 lg:flex-col"
-          >
-            {audiences.map((option) => {
-              const selected = option === audience;
-              return (
-                <button
-                  key={option}
-                  ref={(node) => {
-                    tabRefs.current[option] = node;
-                  }}
-                  id={`tab-${option}`}
-                  type="button"
-                  role="tab"
-                  aria-selected={selected}
-                  aria-controls="contact-panel"
-                  tabIndex={selected ? 0 : -1}
-                  onClick={() => choose(option)}
-                  onKeyDown={onTabKey}
-                  className={cn(
-                    "group flex items-center gap-4 text-left font-sans text-display-l font-semibold tracking-[-0.03em] transition-colors duration-500 ease-expo-out focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink",
-                    selected
-                      ? "text-ink"
-                      : "text-transparent [-webkit-text-stroke:1px_theme(colors.ink)] hover:text-ink/10"
-                  )}
-                >
-                  {contactCopy.forms[option].tab}
-                  <ArrowRight
-                    className={cn(
-                      "hidden h-[0.6em] w-[0.6em] shrink-0 stroke-[1.5] transition duration-500 ease-expo-out lg:block",
-                      selected ? "translate-x-0 opacity-100" : "-translate-x-4 opacity-0"
-                    )}
-                  />
-                </button>
-              );
-            })}
-          </div>
-        </div>
+  const side = chooser === "words";
+  const contact = { email, instagramHandle, instagramUrl };
 
-        <DirectContact email={email} instagramHandle={instagramHandle} instagramUrl={instagramUrl} className="hidden lg:block" />
+  return (
+    <div
+      className={cn(
+        "grid gap-16",
+        side ? "lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-24" : "max-w-5xl md:gap-20"
+      )}
+    >
+      {/* Chooser, with the direct contact beside it on large screens. */}
+      <div className={cn("flex flex-col gap-16", side && "lg:sticky lg:top-28 lg:self-start")}>
+        <AudienceChooser style={chooser} audience={audience} onChoose={choose} />
+        {side && <DirectContact {...contact} className="hidden lg:block" />}
       </div>
 
       {/* The form for the chosen audience, or the thank-you once sent. */}
-      <div
-        id="contact-panel"
-        role="tabpanel"
-        aria-labelledby={`tab-${audience}`}
-        className="min-w-0"
-      >
+      <div className="min-w-0">
         {status === "sent" ? (
           <div className="animate-fade-up motion-reduce:animate-none" role="status">
             <Eyebrow>{contactCopy.successEyebrow}</Eyebrow>
@@ -236,8 +198,23 @@ export function ContactForm({ email, instagramHandle, instagramUrl }: ContactFor
           </div>
         ) : (
           <div key={audience} className="animate-fade-up motion-reduce:animate-none">
-            <h2 className="font-display text-display-m text-ink">{form.title}</h2>
-            <p className="mt-5 max-w-[52ch] text-body-l text-ash">{form.intro}</p>
+            {/* The headline chooser already shows the title. */}
+            <h2
+              className={cn(
+                "font-display text-display-m text-ink",
+                (chooser === "headlines" || chooser === "sentence") && "sr-only"
+              )}
+            >
+              {form.title}
+            </h2>
+            <p
+              className={cn(
+                "max-w-[52ch] text-body-l text-ash",
+                chooser !== "headlines" && chooser !== "sentence" && "mt-5"
+              )}
+            >
+              {form.intro}
+            </p>
 
             <form
               ref={formRef}
@@ -248,6 +225,7 @@ export function ContactForm({ email, instagramHandle, instagramUrl }: ContactFor
               {form.fields.map((field, i) => (
                 <Field
                   key={field.name}
+                  idPrefix={ids}
                   field={field}
                   index={i + 1}
                   value={values[field.name] ?? ""}
@@ -279,7 +257,7 @@ export function ContactForm({ email, instagramHandle, instagramUrl }: ContactFor
         )}
       </div>
 
-      <DirectContact email={email} instagramHandle={instagramHandle} instagramUrl={instagramUrl} className="lg:hidden" />
+      <DirectContact {...contact} className={cn(side && "lg:hidden")} />
     </div>
   );
 }
@@ -289,7 +267,7 @@ function DirectContact({
   instagramHandle,
   instagramUrl,
   className,
-}: ContactFormProps & { className?: string }) {
+}: DirectContactProps & { className?: string }) {
   return (
     <div className={className}>
       <Eyebrow>{contactCopy.writeLabel}</Eyebrow>
@@ -312,6 +290,7 @@ function DirectContact({
 }
 
 type FieldProps = {
+  idPrefix: string;
   field: FormField;
   index: number;
   value: string;
@@ -320,8 +299,8 @@ type FieldProps = {
 };
 
 /** A numbered, underlined field. The rule draws across in ink on focus. */
-function Field({ field, index, value, error, onChange }: FieldProps) {
-  const id = `field-${field.name}`;
+function Field({ idPrefix, field, index, value, error, onChange }: FieldProps) {
+  const id = `${idPrefix}-${field.name}`;
   const errorId = `${id}-error`;
   const inputStyles =
     "w-full bg-transparent py-3 text-field text-ink placeholder:text-ash/60 focus:outline-none";
