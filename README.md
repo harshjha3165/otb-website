@@ -23,7 +23,6 @@ Open [http://localhost:3000](http://localhost:3000).
 | `npm run typecheck` | `tsc --noEmit`, no build |
 | `npm run lint` | ESLint via `next lint` |
 | `npm run deploy` | Build the site and publish it on otbhouse.in (GitHub Pages) |
-| `npm run deploy:preview` | Build a static copy and publish it at the github.io address |
 
 ## Stack
 
@@ -60,9 +59,10 @@ The site is hosted on GitHub Pages from the `gh-pages` branch.
   for `@` (185.199.108.153, .109.153, .110.153, .111.153) and a `www` CNAME to
   `harshjha3165.github.io`. Leave the MX and TXT records alone: they run
   OTB's Google Workspace email.
-- `npm run deploy:preview` publishes it at the github.io address instead and
-  asks search engines not to list it. Once the domain is live, GitHub
-  redirects the github.io address to the domain, so use one or the other.
+- The site went live on otbhouse.in on 8 December 2026, with HTTPS enforced.
+  The github.io address now redirects to the domain. Publishing without
+  `PAGES_DOMAIN` would take the site off otbhouse.in, which is why there is
+  no longer a separate preview command.
 
 ## Before launch
 
