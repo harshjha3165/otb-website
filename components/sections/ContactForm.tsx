@@ -1,11 +1,12 @@
 "use client";
 
 import { useEffect, useId, useRef, useState, type FormEvent } from "react";
+import { Instagram, Mail } from "@/components/icons";
 import { Button, Eyebrow } from "@/components/ui";
 import { contactCopy, type Audience, type FormField } from "@/content/contact";
-import { formService } from "@/lib/form-service";
+import { sendEnquiry } from "@/lib/form-service";
 import { cn } from "@/lib/utils";
-import { AudienceChooser, type ChooserStyle } from "./AudienceChooser";
+import { AudienceChooser } from "./AudienceChooser";
 
 type DirectContactProps = {
   email: string;
@@ -13,10 +14,7 @@ type DirectContactProps = {
   instagramUrl: string;
 };
 
-type ContactFormProps = DirectContactProps & {
-  /** How visitors pick Brand or Creator. */
-  chooser?: ChooserStyle;
-};
+
 
 type Status = "idle" | "sending" | "sent" | "failed" | "not-connected";
 
@@ -50,8 +48,7 @@ export function ContactForm({
   email,
   instagramHandle,
   instagramUrl,
-  chooser = "words",
-}: ContactFormProps) {
+}: DirectContactProps) {
   // Keeps ids unique if more than one form is on a page.
   const ids = useId();
   const [audience, setAudience] = useState<Audience>("brand");
@@ -106,41 +103,21 @@ export function ContactForm({
       return;
     }
 
-    if (!formService.accessKey) {
-      setStatus("not-connected");
-      return;
-    }
-
     const honeypot = new FormData(event.currentTarget).get("botcheck");
-    const details = Object.fromEntries(
-      form.fields
-        .map((field) => {
-          const value = (values[field.name] ?? "").trim();
-          return [field.label, field.type === "handle" ? `@${cleanHandle(value)}` : value];
-        })
-        .filter(([, value]) => value && value !== "@")
-    );
-
     setStatus("sending");
-    try {
-      const response = await fetch(formService.endpoint, {
-        method: "POST",
-        headers: { "Content-Type": "application/json", Accept: "application/json" },
-        body: JSON.stringify({
-          access_key: formService.accessKey,
-          subject: `${form.subject}: ${values.name?.trim()}`,
-          from_name: "Out of the Box website",
-          replyto: values.email?.trim(),
-          botcheck: honeypot ? true : "",
-          "I am a": form.tab,
-          ...details,
+    setStatus(
+      await sendEnquiry({
+        type: form.tab,
+        subject: `${form.subject}: ${values.name?.trim()}`,
+        replyTo: values.email?.trim() ?? "",
+        // Every field is sent, blanks included, so the sheet's columns stay steady.
+        fields: form.fields.map((field) => {
+          const value = (values[field.name] ?? "").trim();
+          return [field.label, field.type === "handle" && value ? `@${cleanHandle(value)}` : value];
         }),
-      });
-      const result: { success?: boolean } = await response.json();
-      setStatus(response.ok && result.success ? "sent" : "failed");
-    } catch {
-      setStatus("failed");
-    }
+        botcheck: Boolean(honeypot),
+      })
+    );
   };
 
   const reset = () => {
@@ -159,21 +136,9 @@ export function ContactForm({
           ? contactCopy.errors.summary
           : "";
 
-  const side = chooser === "words";
-  const contact = { email, instagramHandle, instagramUrl };
-
   return (
-    <div
-      className={cn(
-        "grid gap-16",
-        side ? "lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-24" : "max-w-5xl md:gap-20"
-      )}
-    >
-      {/* Chooser, with the direct contact beside it on large screens. */}
-      <div className={cn("flex flex-col gap-16", side && "lg:sticky lg:top-28 lg:self-start")}>
-        <AudienceChooser style={chooser} audience={audience} onChoose={choose} />
-        {side && <DirectContact {...contact} className="hidden lg:block" />}
-      </div>
+    <div className="grid max-w-5xl gap-16 md:gap-20">
+      <AudienceChooser audience={audience} onChoose={choose} />
 
       {/* The form for the chosen audience, or the thank-you once sent. */}
       <div className="min-w-0">
@@ -198,23 +163,8 @@ export function ContactForm({
           </div>
         ) : (
           <div key={audience} className="animate-fade-up motion-reduce:animate-none">
-            {/* The headline chooser already shows the title. */}
-            <h2
-              className={cn(
-                "font-display text-display-m text-ink",
-                (chooser === "headlines" || chooser === "sentence") && "sr-only"
-              )}
-            >
-              {form.title}
-            </h2>
-            <p
-              className={cn(
-                "max-w-[52ch] text-body-l text-ash",
-                chooser !== "headlines" && chooser !== "sentence" && "mt-5"
-              )}
-            >
-              {form.intro}
-            </p>
+            <h2 className="font-display text-display-m text-ink">{form.title}</h2>
+            <p className="mt-5 max-w-[52ch] text-body-l text-ash">{form.intro}</p>
 
             <form
               ref={formRef}
@@ -257,7 +207,7 @@ export function ContactForm({
         )}
       </div>
 
-      <DirectContact {...contact} className={cn(side && "lg:hidden")} />
+      <DirectContact email={email} instagramHandle={instagramHandle} instagramUrl={instagramUrl} />
     </div>
   );
 }
@@ -271,20 +221,33 @@ function DirectContact({
   return (
     <div className={className}>
       <Eyebrow>{contactCopy.writeLabel}</Eyebrow>
-      <a
-        href={`mailto:${email}`}
-        className="mt-4 block w-fit text-menu-email text-ink underline decoration-hairline decoration-1 underline-offset-[6px] transition-colors hover:decoration-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink"
-      >
-        {email}
-      </a>
-      <a
-        href={instagramUrl}
-        target="_blank"
-        rel="noreferrer"
-        className="mt-3 block w-fit text-body text-ash transition-colors hover:text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink"
-      >
-        {instagramHandle}
-      </a>
+      <ul className="mt-5 flex flex-col gap-4">
+        <li>
+          <a
+            href={`mailto:${email}`}
+            className="group inline-flex items-center gap-3 text-menu-email text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink"
+          >
+            <Mail className="h-[1.1em] w-[1.1em] shrink-0" />
+            <span className="underline decoration-hairline decoration-1 underline-offset-[6px] transition-colors group-hover:decoration-ink">
+              {email}
+            </span>
+          </a>
+        </li>
+        <li>
+          <a
+            href={instagramUrl}
+            target="_blank"
+            rel="noreferrer"
+            className="group inline-flex items-center gap-3 text-menu-email text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink"
+          >
+            <Instagram className="h-[1.1em] w-[1.1em] shrink-0" />
+            <span className="underline decoration-hairline decoration-1 underline-offset-[6px] transition-colors group-hover:decoration-ink">
+              {instagramHandle}
+            </span>
+            <span className="sr-only">(Instagram, opens in a new tab)</span>
+          </a>
+        </li>
+      </ul>
     </div>
   );
 }

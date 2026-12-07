@@ -2,6 +2,7 @@
 
 import { animate } from "framer-motion";
 import { useEffect, useRef } from "react";
+import { whenUnlocked } from "@/lib/access";
 
 type MarkerDrawProps = {
   /** SVG path data, drawn one after another in this order. */
@@ -95,20 +96,27 @@ export function MarkerDraw({
     }
 
     render(0);
-    const controls = animate(0, total, {
-      duration,
-      delay,
-      ease: "linear",
-      onPlay: () => {
-        pen.style.opacity = "1";
-      },
-      onUpdate: render,
-      onComplete: () => {
-        pen.style.opacity = "0";
-      },
+    let controls: ReturnType<typeof animate> | undefined;
+    // Behind the PIN screen, wait until the site is revealed to start writing.
+    const stopWaiting = whenUnlocked(() => {
+      controls = animate(0, total, {
+        duration,
+        delay,
+        ease: "linear",
+        onPlay: () => {
+          pen.style.opacity = "1";
+        },
+        onUpdate: render,
+        onComplete: () => {
+          pen.style.opacity = "0";
+        },
+      });
     });
 
-    return () => controls.stop();
+    return () => {
+      stopWaiting();
+      controls?.stop();
+    };
   }, [strokes, duration, delay]);
 
   return (

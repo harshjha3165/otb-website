@@ -31,6 +31,21 @@
   }
 }
 
+/* The PIN screen (components/layout/AccessGate.tsx, lib/access.ts). Until the
+   PIN is entered the site stays hidden, out of reach of the keyboard and
+   screen readers, and the page can't scroll behind the screen. */
+html:not([data-unlocked]) #site {
+  visibility: hidden;
+}
+
+html:not([data-unlocked]) body {
+  overflow: hidden;
+}
+
+html[data-unlocked] #access-gate:not([data-leaving]) {
+  display: none;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;

@@ -86,6 +86,17 @@ const config: Config = {
           "0%": { transform: "translateY(0%)" },
           "100%": { transform: "translateY(-50%)" },
         },
+        shake: {
+          "0%, 100%": { transform: "translateX(0)" },
+          "20%": { transform: "translateX(-10px)" },
+          "40%": { transform: "translateX(9px)" },
+          "60%": { transform: "translateX(-6px)" },
+          "80%": { transform: "translateX(4px)" },
+        },
+        riseIn: {
+          "0%": { opacity: "0", transform: "translateY(24px)" },
+          "100%": { opacity: "1", transform: "translateY(0)" },
+        },
         fadeUp: {
           "0%": { opacity: "0", transform: "translateY(12px)" },
           "100%": { opacity: "1", transform: "translateY(0)" },
@@ -97,7 +108,9 @@ const config: Config = {
       },
       animation: {
         marquee: "marquee 32s linear infinite",
+        shake: "shake 0.45s cubic-bezier(0.36, 0.07, 0.19, 0.97) both",
         "fade-up": "fadeUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) both",
+        "rise-in": "riseIn 1.1s cubic-bezier(0.16, 1, 0.3, 1) both",
         "band-right": "marquee 45s linear infinite reverse",
         "slide-left": "marquee 60s linear infinite",
         "slide-right": "marquee 54s linear infinite reverse",

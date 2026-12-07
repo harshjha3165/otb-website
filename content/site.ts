@@ -53,10 +53,33 @@ export const workCopy = {
   },
 };
 
+// The PIN screen in front of the site (components/layout/AccessGate.tsx).
+export const gateCopy = {
+  eyebrow: "By invitation only",
+  title: "Enter your PIN.",
+  label: "Four-digit PIN",
+  error: "That PIN didn't work. Try again.",
+  help: "Need a PIN? Write to",
+  // Shown once the right PIN is entered, one line at a time, before the
+  // site opens.
+  welcome: {
+    eyebrow: "A global community",
+    lines: [
+      "Welcome to Out of the Box.",
+      "A community built on meaningful connection.",
+      "Conversations of real value, across the globe.",
+    ],
+    next: "Next",
+    enter: "Enter",
+  },
+};
+
 export const menuCopy = {
   open: "Menu",
   close: "Close",
   talk: "Let's talk",
+  // TODO: temporary, for comparing menu videos. Remove once one is chosen.
+  videoTest: { label: "Test video", crowd: "Crowd", cubes: "Cubes" },
   contactPrompt: "Start a conversation",
 };
 

@@ -13,10 +13,6 @@ export type FormField = {
 
 export type AudienceForm = {
   tab: string;
-  /** The audience as a word inside a sentence: "Hello, I'm a brand". */
-  word: string;
-  /** Photo for the photo-card chooser. */
-  image: string;
   title: string;
   intro: string;
   submitLabel: string;
@@ -66,12 +62,6 @@ const message: FormField = {
 export const contactCopy = {
   pageTitle: "Connect with Out of the Box",
   chooserLabel: "I'm a",
-  sentence: {
-    lead: "Hello, I'm a",
-    switchLabel: (current: string, next: string) =>
-      `I'm a ${current}. Switch to ${next}.`,
-  },
-  photoLabel: (word: string) => `I'm a ${word}`,
   writeLabel: "Or write to us",
   sendingLabel: "Sending…",
   sendAnotherLabel: "Send another",
@@ -88,8 +78,6 @@ export const contactCopy = {
   forms: {
     brand: {
       tab: "Brand",
-      word: "brand",
-      image: "/images/photos/about-office.jpg",
       title: "Become a partner.",
       intro:
         "Tell us about your brand and what you're planning. We'll reply by email or phone.",
@@ -122,8 +110,6 @@ export const contactCopy = {
     },
     creator: {
       tab: "Creator",
-      word: "creator",
-      image: "/images/creators/mannat-pathania.jpg",
       title: "Join the community.",
       intro:
         "We work with a curated network of creators, tastemakers, and storytellers. Share your details and we'll be in touch.",

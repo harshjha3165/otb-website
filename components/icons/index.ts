@@ -9,3 +9,5 @@ export { ArrowRight } from "./ArrowRight";
 export { ArrowUpRight } from "./ArrowUpRight";
 export { Close } from "./Close";
 export { Menu } from "./Menu";
+export { Mail } from "./Mail";
+export { Instagram } from "./Instagram";
