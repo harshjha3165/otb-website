@@ -15,16 +15,20 @@ import { services } from "@/content/services";
 import { homeIntro, siteConfig, testimonials } from "@/content/site";
 import { pageMetadata } from "@/lib/metadata";
 
+const baseMetadata = pageMetadata({
+  title: siteConfig.tagline,
+  description: siteConfig.description,
+  path: "/",
+  image: "/images/photos/hero-editorial.jpg",
+});
+
+// The home page is listed in search results and link previews by the name
+// alone: "Out of the Box – OTB".
 export const metadata: Metadata = {
-  ...pageMetadata({
-    title: siteConfig.tagline,
-    description: siteConfig.description,
-    path: "/",
-    image: "/images/photos/hero-editorial.jpg",
-  }),
-  // The root segment's title.template doesn't apply to app/page.tsx itself,
-  // so the branded suffix is set explicitly here to match every other page.
-  title: `${siteConfig.name} — ${siteConfig.tagline}`,
+  ...baseMetadata,
+  title: { absolute: siteConfig.fullName },
+  openGraph: { ...baseMetadata.openGraph, title: siteConfig.fullName },
+  twitter: { ...baseMetadata.twitter, title: siteConfig.fullName },
 };
 
 export default function HomePage() {

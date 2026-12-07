@@ -36,3 +36,4 @@ next-env.d.ts
 
 # General Sans: the Fontshare licence does not allow redistributing the files
 /public/fonts/general-sans/*.woff2
+/mini_logo.png

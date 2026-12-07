@@ -9,9 +9,10 @@ import "./globals.css";
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
   title: {
-    default: `${siteConfig.name} — ${siteConfig.tagline}`,
-    template: `%s — ${siteConfig.name}`,
+    default: siteConfig.fullName,
+    template: `%s | ${siteConfig.fullName}`,
   },
+  applicationName: siteConfig.fullName,
   description: siteConfig.description,
   // Keeps the review build out of search results.
   robots:
@@ -19,29 +20,42 @@ export const metadata: Metadata = {
       ? { index: false, follow: false }
       : undefined,
   openGraph: {
-    title: siteConfig.name,
+    title: siteConfig.fullName,
     description: siteConfig.description,
     url: siteConfig.url,
-    siteName: siteConfig.name,
+    siteName: siteConfig.fullName,
     locale: "en_US",
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
-    title: siteConfig.name,
+    title: siteConfig.fullName,
     description: siteConfig.description,
   },
 };
 
-const organizationJsonLd = {
-  "@context": "https://schema.org",
-  "@type": "Organization",
-  name: siteConfig.name,
-  url: siteConfig.url,
-  description: siteConfig.description,
-  email: siteConfig.email,
-  sameAs: [siteConfig.instagramUrl],
-};
+// Organization says who OTB is; WebSite tells Google the site's name for
+// search results ("Out of the Box – OTB").
+const jsonLd = [
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    name: siteConfig.fullName,
+    alternateName: [siteConfig.name, siteConfig.shortName],
+    url: siteConfig.url,
+    logo: `${siteConfig.url}/icon.png`,
+    description: siteConfig.description,
+    email: siteConfig.email,
+    sameAs: [siteConfig.instagramUrl],
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    name: siteConfig.fullName,
+    alternateName: [siteConfig.name, siteConfig.shortName],
+    url: `${siteConfig.url}/`,
+  },
+];
 
 export default function RootLayout({
   children,
@@ -65,7 +79,7 @@ export default function RootLayout({
           type="application/ld+json"
           // eslint-disable-next-line react/no-danger
           dangerouslySetInnerHTML={{
-            __html: JSON.stringify(organizationJsonLd),
+            __html: JSON.stringify(jsonLd),
           }}
         />
         <AccessGate />

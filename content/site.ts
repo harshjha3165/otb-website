@@ -13,6 +13,8 @@ export type Testimonial = {
 export const siteConfig = {
   name: "Out of the Box",
   shortName: "OTB",
+  // How the site is named in browser tabs, link previews and search results.
+  fullName: "Out of the Box – OTB",
   url: "https://otbhouse.in",
   tagline: "Great brands aren't advertised. They're experienced.",
   description:
@@ -22,8 +24,8 @@ export const siteConfig = {
   positioning:
     "Building brands through creators, culture, and unforgettable experiences.",
   email: "work@otbhouse.in",
-  instagramHandle: "@outofthebox.in",
-  instagramUrl: "https://instagram.com/outofthebox.in",
+  instagramHandle: "@otbhouse.in",
+  instagramUrl: "https://www.instagram.com/otbhouse.in",
 };
 
 export const navLinks: NavLink[] = [
