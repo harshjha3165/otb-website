@@ -1,4 +1,3 @@
-import { siteConfig } from "@/content/site";
 
 export type Brand = {
   name: string;
@@ -37,11 +36,11 @@ export const collectiveCopy = {
     title: "Our community",
     ctaLabel: "Join the community",
     // Opens an email, since the contact form does not send yet.
-    ctaHref: `mailto:${siteConfig.email}?subject=Join%20the%20community`,
+    ctaHref: "/contact#creator",
   },
   brands: {
     title: "Our brands",
     ctaLabel: "Become a partner",
-    ctaHref: `mailto:${siteConfig.email}?subject=Become%20a%20partner`,
+    ctaHref: "/contact#brand",
   },
 };

@@ -1,12 +1,7 @@
 import type { Metadata } from "next";
 import { Section } from "@/components/layout";
 import { Reveal } from "@/components/motion";
-import {
-  BrandGrid,
-  CreatorGrid,
-  HeroStatement,
-  ServicePillars,
-} from "@/components/sections";
+import { HeroStatement, ServicePillars, ShowcaseRow } from "@/components/sections";
 import { PageHeader } from "@/components/ui";
 import { brands, collectiveCopy } from "@/content/brands";
 import { creators } from "@/content/creators";
@@ -50,20 +45,23 @@ export default function WorkPage() {
         <ServicePillars pillars={services} />
       </div>
 
-      <BrandGrid
+      <ShowcaseRow
         id="brands"
+        kind="brands"
         eyebrow={workCopy.brands.eyebrow}
         title={workCopy.brands.title}
-        brands={brands}
+        items={brands}
         ctaLabel={collectiveCopy.brands.ctaLabel}
         ctaHref={collectiveCopy.brands.ctaHref}
+        className="pb-0"
       />
 
-      <CreatorGrid
+      <ShowcaseRow
         id="creators"
+        kind="creators"
         eyebrow={workCopy.creators.eyebrow}
         title={workCopy.creators.title}
-        creators={creators}
+        items={creators}
         ctaLabel={workCopy.creators.ctaLabel}
         ctaHref={collectiveCopy.creators.ctaHref}
       />

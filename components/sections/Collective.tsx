@@ -106,7 +106,7 @@ export function Collective({
             className="font-display text-display-m text-paper"
           />
 
-          {/* Logos drift upwards. Hovering pauses a column; keyboard focus pauses both. */}
+          {/* Logos drift upwards without stopping; keyboard focus pauses them. */}
           <div
             tabIndex={0}
             role="group"
@@ -118,7 +118,7 @@ export function Collective({
               <div key={i} className="px-2 sm:px-6">
                 <div
                   className={cn(
-                    "hover:[animation-play-state:paused] group-focus-visible:[animation-play-state:paused] motion-reduce:animate-none",
+                    "group-focus-visible:[animation-play-state:paused] motion-reduce:animate-none",
                     i === 0 ? "animate-drift-up" : "animate-drift-up-slow"
                   )}
                 >

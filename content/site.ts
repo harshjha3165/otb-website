@@ -21,7 +21,7 @@ export const siteConfig = {
   pillars: ["Brands", "Creators", "Experiences"],
   positioning:
     "Building brands through creators, culture, and unforgettable experiences.",
-  email: "chatwithotb@gmail.com",
+  email: "work@otbhouse.in",
   instagramHandle: "@outofthebox.in",
   instagramUrl: "https://instagram.com/outofthebox.in",
 };
@@ -56,6 +56,7 @@ export const workCopy = {
 export const menuCopy = {
   open: "Menu",
   close: "Close",
+  talk: "Let's talk",
   contactPrompt: "Start a conversation",
 };
 

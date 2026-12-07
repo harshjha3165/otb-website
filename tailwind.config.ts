@@ -31,6 +31,18 @@ const config: Config = {
           "clamp(2.5rem, 6vw, 5rem)",
           { lineHeight: "0.95", letterSpacing: "-0.02em" },
         ],
+        field: [
+          "clamp(1.25rem, 1.6vw, 1.5rem)",
+          { lineHeight: "1.4", letterSpacing: "-0.01em" },
+        ],
+        "menu-email": [
+          "clamp(1.25rem, 1.7vw, 1.625rem)",
+          { lineHeight: "1.3", letterSpacing: "-0.01em" },
+        ],
+        menu: [
+          "clamp(3.5rem, 8.3vw, 9rem)",
+          { lineHeight: "0.85", letterSpacing: "-0.03em" },
+        ],
         band: [
           "clamp(2rem, 4.8vw, 4rem)",
           { lineHeight: "0.95", letterSpacing: "-0.02em" },
@@ -61,6 +73,7 @@ const config: Config = {
       },
       transitionTimingFunction: {
         "expo-out": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "quart-out": "cubic-bezier(0.165, 0.84, 0.44, 1)",
       },
       opacity: {
         85: "0.85",
@@ -73,6 +86,10 @@ const config: Config = {
           "0%": { transform: "translateY(0%)" },
           "100%": { transform: "translateY(-50%)" },
         },
+        fadeUp: {
+          "0%": { opacity: "0", transform: "translateY(12px)" },
+          "100%": { opacity: "1", transform: "translateY(0)" },
+        },
         marquee: {
           "0%": { transform: "translateX(0%)" },
           "100%": { transform: "translateX(-50%)" },
@@ -80,6 +97,7 @@ const config: Config = {
       },
       animation: {
         marquee: "marquee 32s linear infinite",
+        "fade-up": "fadeUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) both",
         "band-right": "marquee 45s linear infinite reverse",
         "slide-left": "marquee 60s linear infinite",
         "slide-right": "marquee 54s linear infinite reverse",
