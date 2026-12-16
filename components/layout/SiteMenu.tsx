@@ -3,15 +3,14 @@
 import { AnimatePresence, motion } from "framer-motion";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
 import { ArrowRight } from "@/components/icons";
 import { Wordmark } from "@/components/icons/Wordmark";
 import { menuCopy, navLinks, siteConfig } from "@/content/site";
 import { dur, ease } from "@/lib/motion";
-import { cn } from "@/lib/utils";
 import { Container } from "./Container";
 import { MenuToggle } from "./MenuToggle";
-import { MenuVideo, type MenuVideoName } from "./MenuVideo";
+import { MenuVideo } from "./MenuVideo";
 
 type SiteMenuProps = {
   open: boolean;
@@ -25,16 +24,6 @@ export function SiteMenu({ open, onClose }: SiteMenuProps) {
   const pathname = usePathname();
   const panelRef = useRef<HTMLDivElement>(null);
   const closeRef = useRef<HTMLButtonElement>(null);
-  // Temporary: lets reviewers flip between menu videos. Remembered per browser.
-  const [video, setVideo] = useState<MenuVideoName>("crowd");
-  useEffect(() => {
-    if (localStorage.getItem("otb-menu-video") === "cubes") setVideo("cubes");
-  }, []);
-  const pickVideo = (name: MenuVideoName) => {
-    setVideo(name);
-    localStorage.setItem("otb-menu-video", name);
-  };
-  const dark = video === "cubes";
 
   useEffect(() => {
     if (!open) return;
@@ -89,16 +78,13 @@ export function SiteMenu({ open, onClose }: SiteMenuProps) {
           aria-modal="true"
           aria-label="Site menu"
           data-lenis-prevent
-          className={cn(
-            "fixed inset-0 z-[60] flex flex-col",
-            dark ? "bg-ink text-paper" : "bg-paper text-ink"
-          )}
+          className="fixed inset-0 z-[60] flex flex-col bg-paper text-ink"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           transition={{ duration: dur.fast, ease }}
         >
-          <MenuVideo name={video} />
+          <MenuVideo />
 
           <Container className="relative z-10 grid h-20 shrink-0 grid-cols-[1fr_auto_1fr] items-center">
             <MenuToggle
@@ -163,29 +149,6 @@ export function SiteMenu({ open, onClose }: SiteMenuProps) {
             >
               {siteConfig.email}
             </a>
-          </div>
-
-          {/* Temporary switch for comparing menu videos. */}
-          <div
-            role="group"
-            aria-label={menuCopy.videoTest.label}
-            className="absolute right-4 top-20 z-10 flex items-center gap-1 text-[0.6875rem] sm:bottom-4 sm:top-auto font-medium uppercase tracking-[0.12em]"
-          >
-            <span className="mr-2 opacity-60">{menuCopy.videoTest.label}</span>
-            {(["crowd", "cubes"] as const).map((name) => (
-              <button
-                key={name}
-                type="button"
-                aria-pressed={video === name}
-                onClick={() => pickVideo(name)}
-                className={cn(
-                  "border border-current px-2 py-1 transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current",
-                  video === name ? (dark ? "bg-paper text-ink" : "bg-ink text-paper") : "opacity-70 hover:opacity-100"
-                )}
-              >
-                {menuCopy.videoTest[name]}
-              </button>
-            ))}
           </div>
         </motion.div>
       )}

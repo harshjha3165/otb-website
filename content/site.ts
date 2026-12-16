@@ -91,8 +91,6 @@ export const menuCopy = {
   open: "Menu",
   close: "Close",
   talk: "Let's talk",
-  // TODO: temporary, for comparing menu videos. Remove once one is chosen.
-  videoTest: { label: "Test video", crowd: "Crowd", cubes: "Cubes" },
   contactPrompt: "Start a conversation",
 };
 
